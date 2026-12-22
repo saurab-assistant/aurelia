@@ -2,70 +2,59 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Store } from "../lib/types";
 import { ProductCard } from "./product";
-import { Reveal, Marquee, SectionHead } from "./ui";
+import { Reveal, Marquee } from "./ui";
 import { Newsletter } from "./forms";
+import { ParallaxInit, MaskedLines, ScrubText, CountUp, CraftSteps, Rail } from "./wow";
 import { stars } from "../lib/format";
 
-function Hero({ store }: { store: Store }) {
-  const h = store.hero; const v = store.theme.hero;
-  const ctas = (
-    <div className="hero-ctas">
-      <Link className="btn accent" href={h.ctaHref}>{h.cta} →</Link>
-      <Link className="btn ghost" href={`/${store.slug}/about`}>Our story</Link>
-    </div>
-  );
-  if (v === "split") return (
-    <section className="hero hero-split">
-      <div className="hero-copy">
-        <p className="eyebrow">{h.eyebrow}</p><h1 className="display">{h.title}</h1><p>{h.sub}</p>{ctas}
-      </div>
-      <div className="hero-img"><Image src={h.image} alt={`${store.brand} — ${store.industry}`} fill sizes="50vw" priority /></div>
-    </section>
-  );
-  if (v === "fullbleed") return (
-    <section className="hero hero-full">
-      <div className="bgimg"><Image src={h.image} alt={`${store.brand} — ${store.industry}`} fill sizes="100vw" priority /></div>
-      <div className="wrap hero-copy" style={{ paddingLeft: 0 }}>
-        <p className="eyebrow" style={{ color: "#fff" }}>{h.eyebrow}</p><h1 className="display">{h.title}</h1><p>{h.sub}</p>{ctas}
-      </div>
-    </section>
-  );
-  if (v === "centered") return (
-    <section className="hero hero-centered wrap">
-      <p className="eyebrow">{h.eyebrow}</p><h1 className="display">{h.title}</h1><p>{h.sub}</p>{ctas}
-      <div className="hero-img"><Image src={h.image} alt={`${store.brand} — ${store.industry}`} fill sizes="90vw" priority /></div>
-    </section>
-  );
-  if (v === "asymmetric") return (
-    <section className="hero wrap"><div className="hero-asym">
-      <div>
-        <p className="eyebrow">{h.eyebrow}</p>
-        <h1 className="display" style={{ margin: "1rem 0 1.3rem" }}>{h.title}</h1>
-        <p className="muted" style={{ fontSize: "1.12rem", lineHeight: 1.7, maxWidth: "32rem", marginBottom: "2rem" }}>{h.sub}</p>{ctas}
-      </div>
-      <div className="imgs">
-        <div className="a"><Image src={h.image} alt={`${store.brand} — ${store.industry}`} fill sizes="45vw" priority /></div>
-        {h.image2 && <div className="b"><Image src={h.image2} alt={`${store.brand} detail`} fill sizes="25vw" /></div>}
-      </div>
-    </div></section>
-  );
-  if (v === "cinematic") return (
-    <section className="hero hero-cine">
-      <div className="bgimg"><Image src={h.image} alt="" fill sizes="100vw" priority /></div>
-      <div className="inner wrap">
-        <p className="eyebrow">{h.eyebrow}</p><h1 className="display">{h.title}</h1><p>{h.sub}</p>{ctas}
-      </div>
-    </section>
-  );
-  // poster
-  const words = h.title.split(" ");
+/* Aurelia flagship home — cinematic editorial system (wow-aurelia).
+   Principles borrowed, nothing copied: masked headline reveals, layered
+   parallax imagery, oversized ghost typography, scroll-scrubbed manifesto,
+   numbered editorial collections, pinned craft story, dark interlude. */
+
+function WowHero({ store }: { store: Store }) {
+  const h = store.hero;
   return (
-    <section className="hero hero-poster wrap">
-      <p className="eyebrow">{h.eyebrow}</p>
-      <h1 className="display">{words.slice(0, -1).join(" ")} <em>{words[words.length - 1]}</em></h1>
-      <div className="row">
-        <div><p className="muted" style={{ fontSize: "1.15rem", lineHeight: 1.7, marginBottom: "2rem" }}>{h.sub}</p>{ctas}</div>
-        <div className="hero-img"><Image src={h.image} alt={`${store.brand} — ${store.industry}`} fill sizes="60vw" priority /></div>
+    <section className="wow-hero">
+      <span className="wow-ghost" aria-hidden="true" data-px="0.05">Aurelia</span>
+      <div className="wow-hero-grid wrap">
+        <div className="wow-hero-copy">
+          <p className="eyebrow wow-fade" style={{ animationDelay: "150ms" }}>{h.eyebrow} — Est. 2016, Lisbon</p>
+          <h1 className="display wow-h1">
+            <MaskedLines delay={250} lines={[
+              <>Gold that keeps</>,
+              <>your <em>hours</em>,</>,
+              <>not just occasions</>,
+            ]} />
+          </h1>
+          <p className="wow-sub wow-fade" style={{ animationDelay: "750ms" }}>{h.sub}</p>
+          <div className="hero-ctas wow-fade" style={{ animationDelay: "900ms" }}>
+            <Link className="btn accent btn-sweep" href={h.ctaHref}>{h.cta} <span aria-hidden="true">→</span></Link>
+            <Link className="btn ghost btn-sweep" href={`/${store.slug}/about`}>Our story</Link>
+          </div>
+          <div className="wow-hero-meta wow-fade" style={{ animationDelay: "1050ms" }}>
+            <span>Recycled 14k gold</span><i aria-hidden="true" />
+            <span>Traced stones</span><i aria-hidden="true" />
+            <span>Repaired for life</span>
+          </div>
+        </div>
+        <div className="wow-hero-media">
+          <div className="wow-arch">
+            <div className="px-fill" data-px="0.06">
+              <Image src={h.image} alt={`${store.brand} — ${store.industry}`} fill sizes="(max-width:900px) 92vw, 42vw" priority />
+            </div>
+          </div>
+          {h.image2 && (
+            <div className="wow-hero-card" data-px="-0.045">
+              <Image src={h.image2} alt={`${store.brand} detail`} fill sizes="22vw" />
+              <span>The Ciel Pendant — from $540</span>
+            </div>
+          )}
+          <span className="wow-hero-index" aria-hidden="true">N°01 — Winter Atelier</span>
+        </div>
+      </div>
+      <div className="wow-scrollcue" aria-hidden="true">
+        <span>Scroll</span><i />
       </div>
     </section>
   );
@@ -73,106 +62,148 @@ function Hero({ store }: { store: Store }) {
 
 export function StoreHome({ store }: { store: Store }) {
   const b = `/${store.slug}`;
-  const best = [...store.products].sort((a, c) => c.reviews - a.reviews).slice(0, 4);
+  const best = [...store.products].sort((a, c) => c.reviews - a.reviews).slice(0, 5);
   const featured = store.products.filter(p => !best.includes(p)).slice(0, 4);
-  const sections: Record<string, React.ReactNode> = {};
-  sections.collections = (
+  const craftImages = [
+    store.story.image,
+    store.collections[0].image,
+    store.collections[2].image,
+    store.collections[3].image,
+  ];
+  return (
+    <>
+      <ParallaxInit />
+      <WowHero store={store} />
+      <Marquee items={store.theme.marquee} />
 
-      <section className="section wrap">
-        <SectionHead eyebrow="Collections" title="Shop by collection" href={`${b}/shop`} linkText="Shop all" />
-        <div className="grid-3">
+      {/* manifesto — scroll-scrubbed */}
+      <section className="section wrap wow-manifesto">
+        <p className="eyebrow">The Aurelia idea</p>
+        <ScrubText text="Fine jewellery was designed to live in a safe. We cast solid gold for the school run, the swim, the ordinary Tuesday — and guarantee it for as long as you own it." />
+        <Reveal><p className="wow-manifesto-link"><Link className="link-arrow" href={`${b}/about`}>Why we work this way <span aria-hidden="true">→</span></Link></p></Reveal>
+      </section>
+
+      {/* collections — numbered editorial */}
+      <section className="section wrap" style={{ paddingTop: 0 }}>
+        <Reveal><div className="wow-head">
+          <div><p className="eyebrow">Collections — Shop by collection</p><h2 className="display">Four rooms,<br />one bench</h2></div>
+          <Link className="link-arrow" href={`${b}/shop`}>Shop all <span aria-hidden="true">→</span></Link>
+        </div></Reveal>
+        <div className="wow-collections">
           {store.collections.map((c, i) => (
-            <Reveal key={c.slug} delay={i * 90}>
-              <Link className="tile" href={`${b}/collections/${c.slug}`}>
-                <Image src={c.image} alt={c.name} fill sizes="(max-width:720px) 92vw, 33vw" />
-                <div className="tile-copy"><h3>{c.name}</h3><p>{c.tagline}</p><p style={{ marginTop: ".7rem", fontWeight: 700 }}>Explore →</p></div>
+            <Reveal key={c.slug} delay={i * 110} className={`wow-col wow-col-${i}`}>
+              <Link className="wow-tile" href={`${b}/collections/${c.slug}`}>
+                <span className="wow-tile-media">
+                  <span className="px-fill" data-px="0.05">
+                    <Image src={c.image} alt={c.name} fill sizes="(max-width:720px) 92vw, 46vw" />
+                  </span>
+                </span>
+                <span className="wow-tile-copy">
+                  <span className="wow-tile-num">0{i + 1}</span>
+                  <span className="wow-tile-name display">{c.name}</span>
+                  <span className="wow-tile-tag">{c.tagline}</span>
+                  <span className="wow-tile-go">Explore <span aria-hidden="true">→</span></span>
+                </span>
               </Link>
             </Reveal>
           ))}
         </div>
       </section>
-  );
-  sections.bestsellers = (
-      <section className="section wrap" style={{ paddingTop: 0 }}>
-        <SectionHead eyebrow="Bestsellers" title="Most loved right now" href={`${b}/shop`} />
-        <div className="grid-products">{best.map((p, i) => <ProductCard key={p.slug} store={store} product={p} delay={i * 70} />)}</div>
-      </section>
-  );
-  sections.story = (
-      <section className="section wrap" style={{ paddingTop: 0 }}>
-        <div className="story">
-          <Reveal><div className="img"><Image src={store.story.image} alt={`The ${store.brand} story`} fill sizes="(max-width:900px) 92vw, 45vw" /></div></Reveal>
-          <Reveal delay={120}><div>
-            <p className="eyebrow">{store.story.eyebrow}</p>
-            <h2 className="display">{store.story.title}</h2>
-            {store.story.body.slice(0, 2).map((p, i) => <p key={i}>{p}</p>)}
-            <p style={{ marginTop: "1.4rem" }}><Link className="btn ghost" href={`${b}/about`}>Read our story</Link></p>
-            <div className="stats">{store.story.stats.map(s => <div key={s.label}><b>{s.value}</b><span>{s.label}</span></div>)}</div>
+
+      {/* bestsellers — horizontal rail */}
+      <section className="section wow-rail-section">
+        <div className="wrap">
+          <Reveal><div className="wow-head">
+            <div><p className="eyebrow">Bestsellers</p><h2 className="display">Most loved,<br />worn daily</h2></div>
+            <Link className="link-arrow" href={`${b}/shop`}>View all <span aria-hidden="true">→</span></Link>
           </div></Reveal>
         </div>
-      </section>
-  );
-  sections.values = (
-      <section className="section values"><div className="wrap">
-        <SectionHead eyebrow="Why us" title={`The ${store.brand} difference`} />
-        <div className="grid-3">
-          {store.values.slice(0, 3).map((v, i) => (
-            <Reveal key={v.title} delay={i * 90}><div className="value">
-              <p className="num">0{i + 1}</p><h3>{v.title}</h3><p>{v.body}</p>
-            </div></Reveal>
+        <Rail label="Bestselling products, scroll horizontally">
+          {best.map((p, i) => (
+            <div className="rail-item" key={p.slug}>
+              <ProductCard store={store} product={p} delay={i * 60} />
+            </div>
           ))}
-        </div>
-      </div></section>
-  );
-  sections.edit = (
+          <Link className="rail-end" href={`${b}/shop`}>
+            <span className="display">Shop<br />everything</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </Rail>
+      </section>
+
+      {/* craft — pinned story */}
       <section className="section wrap">
-        <SectionHead eyebrow="The edit" title="New & noteworthy" href={`${b}/shop`} />
+        <Reveal><div className="wow-head">
+          <div><p className="eyebrow">The craft</p><h2 className="display">Slow hands,<br />solid gold</h2></div>
+          <Link className="link-arrow" href={`${b}/about`}>Read our story <span aria-hidden="true">→</span></Link>
+        </div></Reveal>
+        <CraftSteps images={craftImages} steps={store.values} />
+      </section>
+
+      {/* dark interlude */}
+      <section className="wow-interlude">
+        <div className="px-fill wow-interlude-bg" data-px="0.09" aria-hidden="true">
+          <Image src={store.collections[1].image} alt="" fill sizes="100vw" />
+        </div>
+        <div className="wrap wow-interlude-in">
+          <p className="eyebrow">Heirlooms, worn now</p>
+          <blockquote className="display">
+            “The weight is what sold me. You can feel it is solid gold the
+            second it is in your hand.”
+          </blockquote>
+          <p className="wow-interlude-who">Margaux Delattre — Editor, Paris</p>
+          <div className="wow-stats">
+            {store.story.stats.map(s => (
+              <div key={s.label}><b className="display"><CountUp value={s.value} /></b><span>{s.label}</span></div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* the edit */}
+      <section className="section wrap">
+        <Reveal><div className="wow-head">
+          <div><p className="eyebrow">The edit</p><h2 className="display">New &amp; noteworthy</h2></div>
+          <Link className="link-arrow" href={`${b}/shop`}>View all <span aria-hidden="true">→</span></Link>
+        </div></Reveal>
         <div className="grid-products">{featured.map((p, i) => <ProductCard key={p.slug} store={store} product={p} delay={i * 70} />)}</div>
       </section>
-  );
-  sections.reviews = (
+
+      {/* reviews */}
       <section className="section wrap" style={{ paddingTop: 0 }}>
-        <SectionHead eyebrow="Reviews" title="Loved by customers" />
+        <Reveal><div className="wow-head">
+          <div><p className="eyebrow">Reviews</p><h2 className="display">Loved by customers, lived in</h2></div>
+        </div></Reveal>
         <div className="grid-3">
           {store.testimonials.map((t, i) => (
-            <Reveal key={t.name} delay={i * 90}><figure className="testi">
+            <Reveal key={t.name} delay={i * 110}><figure className="testi wow-testi">
               <p className="rating">{stars(5)}</p><p>“{t.quote}”</p>
               <figcaption className="who"><b>{t.name}</b> · {t.role}</figcaption>
             </figure></Reveal>
           ))}
         </div>
       </section>
-  );
-  sections.journal = (
+
+      {/* journal */}
       <section className="section wrap" style={{ paddingTop: 0 }}>
-        <SectionHead eyebrow="Journal" title="Stories & guides" href={`${b}/journal`} linkText="All stories" />
+        <Reveal><div className="wow-head">
+          <div><p className="eyebrow">Journal — Stories &amp; guides</p><h2 className="display">Notes from the bench</h2></div>
+          <Link className="link-arrow" href={`${b}/journal`}>All stories <span aria-hidden="true">→</span></Link>
+        </div></Reveal>
         <div className="grid-3">
           {store.articles.map((a, i) => (
-            <Reveal key={a.slug} delay={i * 90}><article className="article-card">
+            <Reveal key={a.slug} delay={i * 110}><article className="article-card wow-article">
               <Link href={`${b}/journal/${a.slug}`}><div className="card-img">
                 <Image src={a.image} alt={a.title} fill sizes="(max-width:720px) 92vw, 33vw" /></div></Link>
               <p className="meta" style={{ marginTop: "1.1rem" }}>{a.date} · {a.readMins} min read</p>
               <h3><Link href={`${b}/journal/${a.slug}`}>{a.title}</Link></h3>
               <p>{a.excerpt}</p>
-              <p style={{ marginTop: ".9rem" }}><Link className="link-arrow" href={`${b}/journal/${a.slug}`}>Read story →</Link></p>
+              <p style={{ marginTop: ".9rem" }}><Link className="link-arrow" href={`${b}/journal/${a.slug}`}>Read story <span aria-hidden="true">→</span></Link></p>
             </article></Reveal>
           ))}
         </div>
       </section>
-  );
-  const order: Record<string, string[]> = {
-    quiet: ["collections", "story", "bestsellers", "values", "journal", "edit", "reviews"],
-    calm: ["collections", "bestsellers", "story", "values", "edit", "reviews", "journal"],
-    glam: ["bestsellers", "collections", "edit", "story", "reviews", "values", "journal"],
-    bold: ["bestsellers", "values", "collections", "edit", "reviews", "story", "journal"],
-    playful: ["bestsellers", "collections", "reviews", "story", "edit", "values", "journal"],
-  };
-  const seq = order[store.theme.motion || "calm"] || order.calm;
-  return (
-    <>
-      <Hero store={store} />
-      {store.theme.hero !== "cinematic" && <Marquee items={store.theme.marquee} />}
-      {seq.map(k => <div key={k}>{sections[k]}</div>)}
+
       <Newsletter store={store} />
     </>
   );
