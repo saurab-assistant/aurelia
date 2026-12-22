@@ -749,3 +749,50 @@ html{scroll-padding-top:96px}
 .header.overlay.solid .mobile-nav{background:rgba(246,239,228,.98)}
 .header.overlay.solid .mobile-nav .navlink{color:#241a10}
 @media(max-width:720px){.film-h1{font-size:16.5vw}.film-hero-img{object-position:72% 42%}}
+
+/* ================= Aurelia V3 — substance in the calm ================= */
+.film-hero-sub{font-family:var(--font-body);font-weight:300;font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.65;letter-spacing:.04em;margin:2.2rem 0 0;opacity:.92}
+.film-manifesto{flex-direction:column;justify-content:center;gap:12vh}
+.film-numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:3rem;width:100%;border-top:1px solid rgba(36,26,16,.18);padding-top:3.2rem}
+.film-numbers strong{font-family:var(--font-display);font-weight:500;font-size:clamp(2.6rem,5vw,4.6rem);line-height:1;display:block}
+.film-numbers span{font-family:var(--font-body);font-weight:300;font-size:.95rem;line-height:1.55;opacity:.75;display:block;margin-top:.8rem;max-width:16em}
+.film-chapter-note{font-family:var(--font-body);font-weight:300;font-size:clamp(1rem,1.5vw,1.2rem);letter-spacing:.06em;opacity:.85;margin-top:.6rem}
+.film-piece-note{display:block;font-family:var(--font-body);font-weight:300;font-size:1rem;line-height:1.55;opacity:.7;padding-top:.55rem}
+.film-materials,.film-making{padding:16vh 6vw}
+.film-h2 em{font-style:italic;font-weight:400}
+.film-materials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5vw;margin-top:10vh}
+.film-materials-grid h3,.film-steps h3,.film-care h3{font-family:var(--font-display);font-weight:500;font-size:clamp(1.7rem,2.6vw,2.4rem);margin:0 0 1rem}
+.film-materials-grid p,.film-steps p,.film-care p{font-family:var(--font-body);font-weight:300;font-size:1.05rem;line-height:1.75;opacity:.82;margin:0;max-width:26em}
+.film-quote{margin:14vh auto 0;max-width:56rem;text-align:center}
+.film-quote p{font-family:var(--font-display);font-style:italic;font-weight:500;font-size:clamp(1.9rem,3.6vw,3.2rem);line-height:1.25;margin:0}
+.film-quote footer{font-family:var(--font-body);font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;opacity:.65;margin-top:2.2rem}
+.film-steps{list-style:none;margin:10vh 0 0;padding:0}
+.film-steps li{display:grid;grid-template-columns:8rem 1fr;gap:3rem;padding:3.4rem 0;border-top:1px solid rgba(36,26,16,.16);align-items:start}
+.film-steps li:last-child{border-bottom:1px solid rgba(36,26,16,.16)}
+.film-steps li>span{font-family:var(--font-display);font-style:italic;font-size:clamp(2rem,3.4vw,3rem);opacity:.45;line-height:1}
+.film-care{display:grid;grid-template-columns:1fr 1fr;gap:5vw;margin-top:12vh}
+.film-care a{font-family:var(--font-body);font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;color:#241a10;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.45rem;display:inline-block;margin-top:1.6rem;transition:opacity .4s}
+.film-care a:hover{opacity:.55}
+@media(max-width:720px){
+  .film-numbers{grid-template-columns:1fr 1fr;gap:2.4rem}
+  .film-materials-grid,.film-care{grid-template-columns:1fr;gap:3.2rem}
+  .film-steps li{grid-template-columns:3.4rem 1fr;gap:1.4rem;padding:2.6rem 0}
+  .film-materials,.film-making{padding:12vh 7vw}
+  .film-hero-sub{font-size:1rem}
+}
+.film-chapter-copy{text-shadow:0 1px 24px rgba(246,239,228,.65)}
+.film-chapter.dark .film-chapter-copy,.film-bench .film-chapter-copy{text-shadow:0 1px 24px rgba(20,12,4,.55)}
+
+/* V3 critic fixes */
+.film-newsletter{width:min(880px,92vw)}
+.film-newsletter .newsletter{padding:4.5rem 2rem}
+.film-newsletter .wrap{max-width:560px;margin:0 auto}
+.film-chapter-title{padding-bottom:.12em}
+.film-chapter-note{margin-top:1rem}
+@media(max-width:720px){
+  .film-hero-img{object-position:62% 30%}
+  .film-hero-scrim{background:linear-gradient(0deg,rgba(32,20,8,.66),rgba(32,20,8,.12) 58%,transparent)}
+}
+.film-chapter.dark .film-chapter-img{object-position:22% 50%}
+@media(max-width:720px){.film-chapter.dark .film-chapter-img{object-position:18% 50%}}
+@media(max-width:720px){.film-hero-img{object-position:78% 18%}.film-hero-copy{bottom:9vh}}
